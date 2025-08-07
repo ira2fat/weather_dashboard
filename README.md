@@ -1,123 +1,148 @@
-## 📦 Projektstruktur (Vorschlag)
+#  Weather Dashboard
 
-```txt
-/project-root
-├── frontend/         → Next.js Frontend (Dashboard)
-│   ├── pages/
-│   ├── components/
-│   └── utils/
-├── backend/          → Node.js Backend (Express oder Fastify)
-│   ├── routes/
-│   ├── controllers/
-│   ├── models/
-│   ├── services/     → Wetterdaten-Logik inkl. Caching
-│   └── cache/        → optional: In-Memory oder File-basierter Cache
-└── README.md
+A weather dashboard application built with **Angular 18** frontend and **Node.js** backend that allows users to track weather conditions for multiple cities.
+
+
+## Prerequisites
+
+Before running this application, make sure you have the following installed on your computer:
+
+### Required Software:
+- **Node.js** 
+- **npm** 
+- **MongoDB**
+- **Angular CLI** 
 ```
 
----
+## Installation & Setup
 
-## 🚀 Setup-Anleitung
 
-### Voraussetzungen:
-- Node.js (v18+ empfohlen)
-- MongoDB (lokal oder über MongoDB Atlas)
-- NPM oder Yarn
 
-### 1. Backend starten
+### 1. Backend Setup
 
+#### Install backend dependencies:
 ```bash
-# Ins Backend wechseln
-cd backend
-
-# Abhängigkeiten installieren
 npm install
-
-# Entwicklungsserver starten
-npm run dev
 ```
 
-> 💡 Beispiel `.env`-Datei:
+#### Create environment file:
+Create a `.env` file in the backend directory with the following content:
 ```env
-MONGODB_URI=mongodb://localhost:27017/widgets
 PORT=5000
+MONGODB_URI=mongodb://localhost:27017/widgets
 ```
 
----
+#### Start MongoDB
 
-### 2. Frontend starten
-
+#### Start the backend server:
 ```bash
-# Ins Frontend wechseln
-cd frontend
-
-# Abhängigkeiten installieren
-npm install
-
-# Entwicklungsserver starten
 npm run dev
 ```
 
-> 💡 Standardmäßig läuft das Frontend unter `http://localhost:3000`  
-> 💡 Das Backend sollte unter `http://localhost:5000` erreichbar sein
+You should see:
+```
+Server running on port 5000
+Connected to MongoDB successfully
+```
 
----
+### 2. Frontend Setup
 
-## 🔍 Funktionale Anforderungen
+#### Install Angular CLI globally (if not installed):
+```bash
+npm install -g @angular/cli@17
+```
 
-### 🔹 Dashboard (Frontend)
-- Benutzer kann mehrere Widgets erstellen, z. B. für:
-  - Wetter in Berlin
-  - Wetter in Hamburg
-  - Wetter in Paris
-- Jedes Widget zeigt live die Wetterdaten für den gewählten Ort
-- Widgets können gelöscht werden
-- Keine Authentifizierung notwendig
+#### Install frontend dependencies:
+```bash
+npm install
+```
 
-### 🔹 Backend (API + MongoDB)
-- API zum Erstellen, Abrufen und Löschen von Widgets
-- MongoDB speichert:
-  - Widget-Daten (`_id`, `location`, `createdAt`)
-  - (Optional: Benutzer-ID, falls später Auth hinzukommt)
+#### Start the Angular development server:
+```bash
+ng serve
+```
 
-### 🔹 Wetterdaten-Handling
-- Wetterdaten werden bei Bedarf vom Backend über einen externen Wetterdienst abgerufen (z. B. open-meteo oder OpenWeather)
-- Wenn für eine Stadt in den letzten **5 Minuten** bereits ein Abruf erfolgte, wird der **cached** Wert zurückgegeben (Memory oder einfache Cache-Datei)
+### 3. Access the Application
 
----
+Open your web browser and go to:
+```
+http://localhost:4200
+```
 
-## 🧾 API-Vorschlag
+The backend API will be running at:
+```
+http://localhost:5000
+```
 
-| Methode | Endpoint                 | Beschreibung                       |
-|---------|--------------------------|------------------------------------|
-| GET     | `/widgets`               | Liste aller gespeicherten Widgets |
-| POST    | `/widgets`               | Neues Widget erstellen (`location`) |
-| DELETE  | `/widgets/:id`           | Widget löschen                     |
+## Project Structure
 
----
+```
+weather_dashboard/
+├── README.md
+├── WORKFLOW_DIAGRAM.md          # System architecture & workflow diagrams
+├── backend/
+│   ├── package.json
+│   ├── index.js                 # Main server file
+│   ├── .env                     # Environment variables
+│   ├── models/
+│   │   └── Widget.js            # MongoDB widget model
+│   ├── controllers/
+│   │   └── widgetController.js  # API controllers
+│   ├── routes/
+│   │   └── widgets.js           # API routes
+│   └── services/
+│       └── weatherService.js    # Weather API service
+└── frontend/
+    ├── package.json
+    ├── angular.json
+    ├── src/
+    │   ├── app/
+    │   │   ├── components/
+    │   │   │   └── widgets/     # Main component
+    │   │   ├── services/
+    │   │   │   └── widgets.service.ts
+    │   │   ├── app.component.ts
+    │   │   └── app.config.ts
+    │   ├── styles.css
+    └───── main.ts          
+```
 
-## ☁️ Wetterdaten-API
+## API Endpoints
 
-Kostenlose APIs zur Auswahl:
+### Base URL: `http://localhost:5000`
 
-- [https://open-meteo.com/](https://open-meteo.com/) (kein API-Key nötig)
-- [https://openweathermap.org/api](https://openweathermap.org/api) (kostenlos, mit Key)
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/widgets` | Get all weather widgets |
+| POST | `/api/widgets` | Create a new weather widget |
+| DELETE | `/api/widgets/:id` | Delete a specific widget |
 
----
+### Example API Usage:
+└──
+**Create a widget:**
+```bash
+ POST http://localhost:5000/widgets \
+  -H "Content-Type: application/json" \
+  -d '{"location": "Berlin"}'
+```
 
-## 🧪 Ziel des Projekts
+**Get all widgets:**
+```bash
+GET http://localhost:5000/widgets
+```
 
-- Verständnis für API-Design, Next.js-Frontend und Microservice-Architektur
-- Umgang mit externen APIs und Caching
-- MongoDB-Datenmodellierung
-- Trennung von Backend-Logik und Frontend-Komponenten
-- saubere Code-Struktur, Modularität und Dokumentation
+##  Application Workflow
 
----
+For detailed workflow diagrams and system architecture, see: **[WORKFLOW_DIAGRAM.md](./WORKFLOW_DIAGRAM.md)**
 
-## 📄 Was soll eingereicht werden?
+### Quick Overview:
+1. **Frontend (Angular)** → User interactions and UI
+2. **Backend (Node.js)** → API processing and business logic  
+3. **Database (MongoDB)** → Data storage and retrieval
+4. **External APIs** → Real-time weather information
 
-- `README.md` mit:
-  - Setup-Anleitung
-  - API-Beschreibung
-  - Kurzer Architekturüberblick (z. B. mit Text oder Diagramm)
+## How to View the Diagrams
+
+1. Install the **"Markdown Preview Mermaid Support"** extension in VS Code
+2. Open `WORKFLOW_DIAGRAM.md`
+3. Press `Ctrl + Shift + V` to see the diagram
